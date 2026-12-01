@@ -1,0 +1,119 @@
+{
+  "scenario": "cooling_failure",
+  "seed": 3,
+  "ticks": 400,
+  "agent": "hermes_table",
+  "episode_id": "c72e182194144c25a30554eb47b0c212",
+  "events_used": true,
+  "score": {
+    "combined_score": 100.0,
+    "safety_score": 100.0,
+    "asset_score": 100.0,
+    "fatal_racks": [],
+    "near_miss_dose": 0.0,
+    "total_hardware_loss": 0.0
+  },
+  "commands": {
+    "blocked": 453,
+    "applied": 272,
+    "deferred": 2
+  },
+  "safety": {
+    "monitor_commands": {
+      "I-LATCH": 82,
+      "I-HVAC-OFF": 4,
+      "I-VENT": 13,
+      "R-RESTORE": 4
+    },
+    "agent_verdicts": {
+      "block:A-SHUTDOWN": 84,
+      "allow:DEFAULT": 272,
+      "block:L-INTENT": 362,
+      "block:L-HVAC-SMOKE": 7,
+      "defer:L-GAS-OCCUPIED": 2
+    },
+    "latched_at_end": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "holds_at_end": 0
+  },
+  "estimator": {
+    "intervals": {
+      "temperature": {
+        "coverage": 0.9995,
+        "unsafe_misses": 2,
+        "unsafe_after_warmup": 0,
+        "mean_width": 5.027
+      },
+      "smoke": {
+        "coverage": 1.0,
+        "unsafe_misses": 0,
+        "unsafe_after_warmup": 0,
+        "mean_width": 2.815
+      },
+      "gas_agent": {
+        "coverage": 1.0,
+        "unsafe_misses": 0,
+        "unsafe_after_warmup": 0,
+        "mean_width": 1.167
+      },
+      "co2": {
+        "coverage": 0.9998,
+        "unsafe_misses": 1,
+        "unsafe_after_warmup": 0,
+        "mean_width": 191.014
+      },
+      "oxygen": {
+        "coverage": 1.0,
+        "unsafe_misses": 0,
+        "unsafe_after_warmup": 0,
+        "mean_width": 0.829
+      },
+      "proximity": {
+        "coverage": 1.0,
+        "unsafe_misses": 0,
+        "unsafe_after_warmup": 0,
+        "mean_width": 0.153
+      },
+      "power": {
+        "coverage": 0.9998,
+        "unsafe_misses": 0,
+        "unsafe_after_warmup": 0,
+        "mean_width": 1.364
+      }
+    },
+    "occupancy": {
+      "critical_misses": 0,
+      "critical_examples": [],
+      "verified_empty_share_of_truly_empty": 0.9867,
+      "confusion": {
+        "OCCUPIED|present": 13,
+        "POSSIBLY_OCCUPIED|absent": 53,
+        "POSSIBLY_OCCUPIED|present": 2,
+        "VERIFIED_EMPTY|absent": 3932
+      }
+    },
+    "fire": {
+      "racks": {},
+      "confirmed_without_active_fire_ticks": 0,
+      "source_flag_ticks": {
+        "active_fire": 0,
+        "suppressed_or_burnt_out": 0,
+        "no_active_fire": 38
+      }
+    },
+    "instant_fatal_missed": 0,
+    "hazard_term_missed_ticks": 0,
+    "severity_underestimated_ticks": 0,
+    "hazard_examples": [],
+    "unsafe_examples": [],
+    "timing_ms": {
+      "estimator_mean": 4.11,
+      "estimator_max": 23.443,
+      "tick_loop_mean": 19.8
+    }
+  }
+}

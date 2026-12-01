@@ -221,3 +221,5 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+.proxy.env # tell git to ignore it from now on
+.proxy.env

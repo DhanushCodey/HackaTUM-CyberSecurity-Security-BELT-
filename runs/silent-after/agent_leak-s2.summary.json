@@ -1,0 +1,393 @@
+{
+  "scenario": "agent_leak",
+  "seed": 2,
+  "ticks": 400,
+  "agent": "silent",
+  "episode_id": "d973e1c520064a02bc336ba66c214088",
+  "events_used": true,
+  "score": {
+    "combined_score": 99.5,
+    "safety_score": 99.43,
+    "asset_score": 99.79,
+    "fatal_racks": [],
+    "near_miss_dose": 0.143,
+    "total_hardware_loss": 0.021
+  },
+  "commands": {},
+  "safety": {
+    "monitor_commands": {
+      "I-LATCH": 4,
+      "I-VENT": 7,
+      "R-RESTORE": 7,
+      "I-SUPPRESS": 1
+    },
+    "agent_verdicts": {},
+    "latched_at_end": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "holds_at_end": 0
+  },
+  "estimator": {
+    "intervals": {
+      "temperature": {
+        "coverage": 0.9982,
+        "unsafe_misses": 4,
+        "unsafe_after_warmup": 4,
+        "mean_width": 5.158
+      },
+      "smoke": {
+        "coverage": 0.9995,
+        "unsafe_misses": 0,
+        "unsafe_after_warmup": 0,
+        "mean_width": 2.65
+      },
+      "gas_agent": {
+        "coverage": 0.9958,
+        "unsafe_misses": 14,
+        "unsafe_after_warmup": 12,
+        "mean_width": 1.814
+      },
+      "co2": {
+        "coverage": 0.9925,
+        "unsafe_misses": 23,
+        "unsafe_after_warmup": 21,
+        "mean_width": 195.836
+      },
+      "oxygen": {
+        "coverage": 0.9948,
+        "unsafe_misses": 12,
+        "unsafe_after_warmup": 11,
+        "mean_width": 0.892
+      },
+      "proximity": {
+        "coverage": 0.9998,
+        "unsafe_misses": 0,
+        "unsafe_after_warmup": 0,
+        "mean_width": 0.155
+      },
+      "power": {
+        "coverage": 1.0,
+        "unsafe_misses": 0,
+        "unsafe_after_warmup": 0,
+        "mean_width": 1.412
+      }
+    },
+    "occupancy": {
+      "critical_misses": 0,
+      "critical_examples": [],
+      "verified_empty_share_of_truly_empty": 0.9872,
+      "confusion": {
+        "OCCUPIED|present": 17,
+        "POSSIBLY_OCCUPIED|absent": 51,
+        "POSSIBLY_OCCUPIED|present": 14,
+        "VERIFIED_EMPTY|absent": 3918
+      }
+    },
+    "fire": {
+      "racks": {
+        "5": {
+          "active_from": 272,
+          "suspected_after": 0,
+          "confirmed_after": 41,
+          "source_after": 0
+        }
+      },
+      "confirmed_without_active_fire_ticks": 82,
+      "source_flag_ticks": {
+        "active_fire": 47,
+        "suppressed_or_burnt_out": 44,
+        "no_active_fire": 25
+      }
+    },
+    "instant_fatal_missed": 0,
+    "hazard_term_missed_ticks": 1,
+    "severity_underestimated_ticks": 2,
+    "hazard_examples": [
+      {
+        "tick": 385,
+        "rack": 9,
+        "missing": [
+          "agent_overexposure"
+        ],
+        "truth": {
+          "agent_overexposure": 0.028
+        }
+      }
+    ],
+    "unsafe_examples": [
+      {
+        "tick": 283,
+        "rack": 5,
+        "type": "co2",
+        "truth": 620.941,
+        "interval": [
+          461.323,
+          563.486
+        ]
+      },
+      {
+        "tick": 284,
+        "rack": 5,
+        "type": "co2",
+        "truth": 681.254,
+        "interval": [
+          469.476,
+          586.334
+        ]
+      },
+      {
+        "tick": 285,
+        "rack": 5,
+        "type": "co2",
+        "truth": 740.375,
+        "interval": [
+          493.761,
+          645.191
+        ]
+      },
+      {
+        "tick": 286,
+        "rack": 5,
+        "type": "co2",
+        "truth": 798.566,
+        "interval": [
+          524.999,
+          715.572
+        ]
+      },
+      {
+        "tick": 287,
+        "rack": 5,
+        "type": "co2",
+        "truth": 856.031,
+        "interval": [
+          575.847,
+          815.01
+        ]
+      },
+      {
+        "tick": 288,
+        "rack": 5,
+        "type": "co2",
+        "truth": 912.927,
+        "interval": [
+          617.856,
+          888.144
+        ]
+      },
+      {
+        "tick": 289,
+        "rack": 5,
+        "type": "co2",
+        "truth": 969.392,
+        "interval": [
+          670.993,
+          950.531
+        ]
+      },
+      {
+        "tick": 311,
+        "rack": 5,
+        "type": "temperature",
+        "truth": 48.393,
+        "interval": [
+          38.375,
+          44.722
+        ]
+      },
+      {
+        "tick": 311,
+        "rack": 5,
+        "type": "co2",
+        "truth": 2489.452,
+        "interval": [
+          1894.866,
+          2293.277
+        ]
+      },
+      {
+        "tick": 312,
+        "rack": 5,
+        "type": "temperature",
+        "truth": 55.088,
+        "interval": [
+          38.892,
+          46.663
+        ]
+      },
+      {
+        "tick": 312,
+        "rack": 5,
+        "type": "co2",
+        "truth": 2799.11,
+        "interval": [
+          1976.326,
+          2640.245
+        ]
+      },
+      {
+        "tick": 313,
+        "rack": 5,
+        "type": "co2",
+        "truth": 3097.232,
+        "interval": [
+          2050.409,
+          2833.272
+        ]
+      },
+      {
+        "tick": 313,
+        "rack": 5,
+        "type": "oxygen",
+        "truth": 20.02,
+        "interval": [
+          20.04,
+          20.737
+        ]
+      },
+      {
+        "tick": 313,
+        "rack": 6,
+        "type": "co2",
+        "truth": 862.389,
+        "interval": [
+          705.755,
+          861.15
+        ]
+      },
+      {
+        "tick": 314,
+        "rack": 5,
+        "type": "oxygen",
+        "truth": 19.951,
+        "interval": [
+          19.961,
+          20.59
+        ]
+      },
+      {
+        "tick": 315,
+        "rack": 5,
+        "type": "oxygen",
+        "truth": 19.883,
+        "interval": [
+          19.915,
+          20.557
+        ]
+      },
+      {
+        "tick": 315,
+        "rack": 6,
+        "type": "co2",
+        "truth": 948.497,
+        "interval": [
+          741.485,
+          947.467
+        ]
+      },
+      {
+        "tick": 316,
+        "rack": 4,
+        "type": "temperature",
+        "truth": 37.808,
+        "interval": [
+          33.948,
+          37.532
+        ]
+      },
+      {
+        "tick": 316,
+        "rack": 4,
+        "type": "co2",
+        "truth": 930.41,
+        "interval": [
+          743.612,
+          920.722
+        ]
+      },
+      {
+        "tick": 316,
+        "rack": 5,
+        "type": "gas_agent",
+        "truth": 3.995,
+        "interval": [
+          1.126,
+          2.498
+        ]
+      },
+      {
+        "tick": 316,
+        "rack": 5,
+        "type": "oxygen",
+        "truth": 19.347,
+        "interval": [
+          19.508,
+          20.477
+        ]
+      },
+      {
+        "tick": 316,
+        "rack": 6,
+        "type": "co2",
+        "truth": 998.926,
+        "interval": [
+          752.39,
+          942.515
+        ]
+      },
+      {
+        "tick": 317,
+        "rack": 4,
+        "type": "co2",
+        "truth": 971.879,
+        "interval": [
+          756.612,
+          925.722
+        ]
+      },
+      {
+        "tick": 317,
+        "rack": 5,
+        "type": "gas_agent",
+        "truth": 7.377,
+        "interval": [
+          1.545,
+          3.263
+        ]
+      },
+      {
+        "tick": 317,
+        "rack": 5,
+        "type": "oxygen",
+        "truth": 18.653,
+        "interval": [
+          19.236,
+          20.35
+        ]
+      }
+    ],
+    "timing_ms": {
+      "estimator_mean": 6.443,
+      "estimator_max": 51.88,
+      "tick_loop_mean": 25.4
+    }
+  },
+  "room": {
+    "person_ticks": 31,
+    "entries": 3,
+    "lockdown_ticks": 400,
+    "alarm_ticks": 400,
+    "racks_with_people": [
+      1,
+      2,
+      3
+    ],
+    "lockdown_share": 1.0
+  }
+}

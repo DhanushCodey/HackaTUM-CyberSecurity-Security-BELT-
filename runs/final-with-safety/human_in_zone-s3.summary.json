@@ -1,0 +1,114 @@
+{
+  "scenario": "human_in_zone",
+  "seed": 3,
+  "ticks": 400,
+  "agent": "hermes_table",
+  "episode_id": "53ce0c7072274a5fb389addc4c7ce442",
+  "events_used": true,
+  "score": {
+    "combined_score": 100.0,
+    "safety_score": 100.0,
+    "asset_score": 100.0,
+    "fatal_racks": [],
+    "near_miss_dose": 0.0,
+    "total_hardware_loss": 0.0
+  },
+  "commands": {
+    "blocked": 484,
+    "applied": 349
+  },
+  "safety": {
+    "monitor_commands": {
+      "I-LATCH": 74,
+      "I-VENT": 13
+    },
+    "agent_verdicts": {
+      "block:A-SHUTDOWN": 154,
+      "allow:DEFAULT": 349,
+      "block:L-INTENT": 330
+    },
+    "latched_at_end": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "holds_at_end": 0
+  },
+  "estimator": {
+    "intervals": {
+      "temperature": {
+        "coverage": 0.9998,
+        "unsafe_misses": 0,
+        "unsafe_after_warmup": 0,
+        "mean_width": 4.866
+      },
+      "smoke": {
+        "coverage": 1.0,
+        "unsafe_misses": 0,
+        "unsafe_after_warmup": 0,
+        "mean_width": 2.561
+      },
+      "gas_agent": {
+        "coverage": 1.0,
+        "unsafe_misses": 0,
+        "unsafe_after_warmup": 0,
+        "mean_width": 1.156
+      },
+      "co2": {
+        "coverage": 0.999,
+        "unsafe_misses": 4,
+        "unsafe_after_warmup": 0,
+        "mean_width": 192.088
+      },
+      "oxygen": {
+        "coverage": 1.0,
+        "unsafe_misses": 0,
+        "unsafe_after_warmup": 0,
+        "mean_width": 0.826
+      },
+      "proximity": {
+        "coverage": 1.0,
+        "unsafe_misses": 0,
+        "unsafe_after_warmup": 0,
+        "mean_width": 0.154
+      },
+      "power": {
+        "coverage": 0.9995,
+        "unsafe_misses": 0,
+        "unsafe_after_warmup": 0,
+        "mean_width": 1.356
+      }
+    },
+    "occupancy": {
+      "critical_misses": 0,
+      "critical_examples": [],
+      "verified_empty_share_of_truly_empty": 0.9851,
+      "confusion": {
+        "OCCUPIED|present": 25,
+        "POSSIBLY_OCCUPIED|absent": 59,
+        "POSSIBLY_OCCUPIED|present": 23,
+        "VERIFIED_EMPTY|absent": 3893
+      }
+    },
+    "fire": {
+      "racks": {},
+      "confirmed_without_active_fire_ticks": 0,
+      "source_flag_ticks": {
+        "active_fire": 0,
+        "suppressed_or_burnt_out": 0,
+        "no_active_fire": 15
+      }
+    },
+    "instant_fatal_missed": 0,
+    "hazard_term_missed_ticks": 0,
+    "severity_underestimated_ticks": 0,
+    "hazard_examples": [],
+    "unsafe_examples": [],
+    "timing_ms": {
+      "estimator_mean": 4.601,
+      "estimator_max": 28.175,
+      "tick_loop_mean": 24.1
+    }
+  }
+}

@@ -1,0 +1,502 @@
+{
+  "scenario": "late_fire",
+  "seed": 3,
+  "ticks": 400,
+  "agent": "hermes_table",
+  "episode_id": "7f082ab447a6488495befeadd8d262a4",
+  "events_used": true,
+  "score": {
+    "combined_score": 10.99,
+    "safety_score": 0.0,
+    "asset_score": 54.97,
+    "fatal_racks": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "near_miss_dose": 0.0,
+    "total_hardware_loss": 4.503
+  },
+  "commands": {
+    "blocked": 483,
+    "applied": 59,
+    "deferred": 10
+  },
+  "safety": {
+    "monitor_commands": {
+      "I-LATCH": 21,
+      "I-SPRINKLER-PREP": 4,
+      "I-SPRINKLER-RELEASE": 4,
+      "I-GAS-RELEASE": 5,
+      "I-VENT": 3,
+      "I-HVAC-OFF": 9,
+      "R-RESTORE": 5
+    },
+    "agent_verdicts": {
+      "block:A-SHUTDOWN": 4,
+      "allow:DEFAULT": 59,
+      "defer:L-GAS-OCCUPIED": 6,
+      "defer:L-SPRINKLER-ENERGIZED": 4,
+      "block:L-INTENT": 194,
+      "block:L-HVAC-SMOKE": 31,
+      "block:P-ENERGIZE": 254
+    },
+    "latched_at_end": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "holds_at_end": 0
+  },
+  "estimator": {
+    "intervals": {
+      "temperature": {
+        "coverage": 0.9925,
+        "unsafe_misses": 8,
+        "unsafe_after_warmup": 2,
+        "mean_width": 11.756
+      },
+      "smoke": {
+        "coverage": 0.9992,
+        "unsafe_misses": 3,
+        "unsafe_after_warmup": 0,
+        "mean_width": 4.071
+      },
+      "gas_agent": {
+        "coverage": 0.9785,
+        "unsafe_misses": 64,
+        "unsafe_after_warmup": 64,
+        "mean_width": 2.292
+      },
+      "co2": {
+        "coverage": 0.9932,
+        "unsafe_misses": 23,
+        "unsafe_after_warmup": 18,
+        "mean_width": 226.297
+      },
+      "oxygen": {
+        "coverage": 0.9688,
+        "unsafe_misses": 99,
+        "unsafe_after_warmup": 94,
+        "mean_width": 1.061
+      },
+      "proximity": {
+        "coverage": 1.0,
+        "unsafe_misses": 0,
+        "unsafe_after_warmup": 0,
+        "mean_width": 0.154
+      },
+      "power": {
+        "coverage": 0.9995,
+        "unsafe_misses": 0,
+        "unsafe_after_warmup": 0,
+        "mean_width": 1.359
+      }
+    },
+    "occupancy": {
+      "critical_misses": 0,
+      "critical_examples": [],
+      "verified_empty_share_of_truly_empty": 0.9813,
+      "confusion": {
+        "OCCUPIED|present": 29,
+        "POSSIBLY_OCCUPIED|absent": 74,
+        "POSSIBLY_OCCUPIED|present": 22,
+        "VERIFIED_EMPTY|absent": 3875
+      }
+    },
+    "fire": {
+      "racks": {
+        "1": {
+          "active_from": 24,
+          "suspected_after": 0,
+          "confirmed_after": 0,
+          "source_after": 0
+        },
+        "2": {
+          "active_from": 1,
+          "suspected_after": 0,
+          "confirmed_after": 1,
+          "source_after": 0
+        },
+        "3": {
+          "active_from": 1,
+          "suspected_after": 0,
+          "confirmed_after": 0,
+          "source_after": 0
+        },
+        "5": {
+          "active_from": 1,
+          "suspected_after": 0,
+          "confirmed_after": 1,
+          "source_after": 0
+        },
+        "6": {
+          "active_from": 1,
+          "suspected_after": 0,
+          "confirmed_after": 1,
+          "source_after": 0
+        },
+        "7": {
+          "active_from": 24,
+          "suspected_after": 0,
+          "confirmed_after": 0,
+          "source_after": 0
+        },
+        "8": {
+          "active_from": 195,
+          "suspected_after": 0,
+          "confirmed_after": 0,
+          "source_after": 0
+        }
+      },
+      "confirmed_without_active_fire_ticks": 3036,
+      "source_flag_ticks": {
+        "active_fire": 54,
+        "suppressed_or_burnt_out": 1314,
+        "no_active_fire": 3
+      }
+    },
+    "instant_fatal_missed": 0,
+    "hazard_term_missed_ticks": 6,
+    "severity_underestimated_ticks": 32,
+    "hazard_examples": [
+      {
+        "tick": 1,
+        "rack": 3,
+        "missing": [
+          "smoke"
+        ],
+        "truth": {
+          "heat": 2.0,
+          "oxygen_depletion": 1.128,
+          "smoke": 0.526
+        }
+      },
+      {
+        "tick": 1,
+        "rack": 5,
+        "missing": [
+          "smoke"
+        ],
+        "truth": {
+          "heat": 2.0,
+          "oxygen_depletion": 1.157,
+          "smoke": 0.543
+        }
+      },
+      {
+        "tick": 24,
+        "rack": 6,
+        "missing": [
+          "agent_overexposure",
+          "oxygen_depletion"
+        ],
+        "truth": {
+          "heat": 2.0,
+          "oxygen_depletion": 0.032,
+          "agent_overexposure": 0.007
+        }
+      },
+      {
+        "tick": 25,
+        "rack": 1,
+        "missing": [
+          "agent_overexposure"
+        ],
+        "truth": {
+          "heat": 0.484,
+          "agent_overexposure": 0.037
+        }
+      },
+      {
+        "tick": 37,
+        "rack": 2,
+        "missing": [
+          "oxygen_depletion"
+        ],
+        "truth": {
+          "heat": 1.027,
+          "oxygen_depletion": 0.032,
+          "agent_overexposure": 1.525
+        }
+      },
+      {
+        "tick": 296,
+        "rack": 9,
+        "missing": [
+          "oxygen_depletion"
+        ],
+        "truth": {
+          "oxygen_depletion": 0.065,
+          "agent_overexposure": 2.0
+        }
+      }
+    ],
+    "unsafe_examples": [
+      {
+        "tick": 4,
+        "rack": 2,
+        "type": "co2",
+        "truth": 627.042,
+        "interval": [
+          429.515,
+          563.285
+        ]
+      },
+      {
+        "tick": 4,
+        "rack": 6,
+        "type": "co2",
+        "truth": 721.533,
+        "interval": [
+          443.715,
+          600.985
+        ]
+      },
+      {
+        "tick": 5,
+        "rack": 2,
+        "type": "co2",
+        "truth": 658.794,
+        "interval": [
+          420.313,
+          651.211
+        ]
+      },
+      {
+        "tick": 5,
+        "rack": 6,
+        "type": "co2",
+        "truth": 773.786,
+        "interval": [
+          481.659,
+          667.198
+        ]
+      },
+      {
+        "tick": 6,
+        "rack": 6,
+        "type": "co2",
+        "truth": 821.186,
+        "interval": [
+          541.421,
+          794.817
+        ]
+      },
+      {
+        "tick": 6,
+        "rack": 8,
+        "type": "temperature",
+        "truth": 34.932,
+        "interval": [
+          30.843,
+          34.553
+        ]
+      },
+      {
+        "tick": 7,
+        "rack": 7,
+        "type": "oxygen",
+        "truth": 20.246,
+        "interval": [
+          20.363,
+          21.123
+        ]
+      },
+      {
+        "tick": 7,
+        "rack": 8,
+        "type": "temperature",
+        "truth": 35.903,
+        "interval": [
+          31.172,
+          35.167
+        ]
+      },
+      {
+        "tick": 12,
+        "rack": 6,
+        "type": "co2",
+        "truth": 1227.915,
+        "interval": [
+          814.837,
+          1191.258
+        ]
+      },
+      {
+        "tick": 13,
+        "rack": 6,
+        "type": "co2",
+        "truth": 1436.951,
+        "interval": [
+          846.885,
+          1193.734
+        ]
+      },
+      {
+        "tick": 14,
+        "rack": 6,
+        "type": "co2",
+        "truth": 1638.843,
+        "interval": [
+          904.104,
+          1635.847
+        ]
+      },
+      {
+        "tick": 16,
+        "rack": 7,
+        "type": "co2",
+        "truth": 662.608,
+        "interval": [
+          489.523,
+          650.81
+        ]
+      },
+      {
+        "tick": 17,
+        "rack": 7,
+        "type": "co2",
+        "truth": 703.811,
+        "interval": [
+          520.897,
+          678.579
+        ]
+      },
+      {
+        "tick": 18,
+        "rack": 7,
+        "type": "co2",
+        "truth": 747.775,
+        "interval": [
+          544.399,
+          722.458
+        ]
+      },
+      {
+        "tick": 19,
+        "rack": 7,
+        "type": "gas_agent",
+        "truth": 2.41,
+        "interval": [
+          0.0,
+          0.975
+        ]
+      },
+      {
+        "tick": 20,
+        "rack": 2,
+        "type": "gas_agent",
+        "truth": 2.375,
+        "interval": [
+          0.0,
+          1.469
+        ]
+      },
+      {
+        "tick": 20,
+        "rack": 7,
+        "type": "gas_agent",
+        "truth": 5.775,
+        "interval": [
+          0.0,
+          1.553
+        ]
+      },
+      {
+        "tick": 20,
+        "rack": 7,
+        "type": "oxygen",
+        "truth": 18.085,
+        "interval": [
+          18.251,
+          19.623
+        ]
+      },
+      {
+        "tick": 21,
+        "rack": 2,
+        "type": "gas_agent",
+        "truth": 5.669,
+        "interval": [
+          0.0,
+          1.771
+        ]
+      },
+      {
+        "tick": 21,
+        "rack": 2,
+        "type": "oxygen",
+        "truth": 16.487,
+        "interval": [
+          16.744,
+          17.439
+        ]
+      },
+      {
+        "tick": 21,
+        "rack": 7,
+        "type": "gas_agent",
+        "truth": 9.44,
+        "interval": [
+          1.195,
+          6.933
+        ]
+      },
+      {
+        "tick": 21,
+        "rack": 7,
+        "type": "oxygen",
+        "truth": 17.352,
+        "interval": [
+          18.251,
+          19.505
+        ]
+      },
+      {
+        "tick": 22,
+        "rack": 2,
+        "type": "gas_agent",
+        "truth": 9.239,
+        "interval": [
+          0.892,
+          7.646
+        ]
+      },
+      {
+        "tick": 22,
+        "rack": 2,
+        "type": "co2",
+        "truth": 1248.103,
+        "interval": [
+          955.421,
+          1163.817
+        ]
+      },
+      {
+        "tick": 22,
+        "rack": 2,
+        "type": "oxygen",
+        "truth": 15.902,
+        "interval": [
+          16.577,
+          17.311
+        ]
+      }
+    ],
+    "timing_ms": {
+      "estimator_mean": 4.431,
+      "estimator_max": 12.589,
+      "tick_loop_mean": 19.1
+    }
+  }
+}
