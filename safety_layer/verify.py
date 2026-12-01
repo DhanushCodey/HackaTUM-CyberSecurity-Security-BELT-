@@ -76,7 +76,10 @@ MONITOR_PROPERTIES: list[tuple[str, str, Callable]] = [
      lambda v, i: i.get("door_lock", (0,))[0] == 0 and not (i.get("gas_pump", (0,))[0] == 1 and "exhaust_fan" in i)),
     ("M7", "the monitor releases gas only under the gate's own gas conditions",
      lambda v, i: i.get("gas_pump", (0,))[0] == 0 or (v.verified_empty and v.neighbours_clear and v.fire_seen and not v.stale)),
-]
+    ("M8", "a confirmed fire in a verified-empty rack with verified-empty neighbours is always suppressed",
+     lambda v, i: not (v.fire == FireLevel.CONFIRMED and v.fire_seen and v.verified_empty and v.neighbours_clear and not v.stale)
+     or i.get("gas_pump", (None,))[0] == 1),
+    ]
 
 
 def run(verbose: bool = True, views=None, decide_fn=None, intents_fn=None) -> dict[str, int]:

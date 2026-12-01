@@ -115,6 +115,7 @@ RULES: dict[str, Rule] = {r.id: r for r in (
     Rule("I-HVAC-OFF", "life", "Recirculation running during fire or heavy smoke: stop."),
     Rule("I-VENT", "life", "Bad air without a fire seat and without suppression: run the exhaust fan."),
     Rule("I-GAS-RELEASE", "life", "Held gas command: execute once rack and neighbours are verified empty."),
+    Rule("I-SUPPRESS", "plant", "Confirmed fire in a verified-empty rack with verified-empty neighbours: start gas suppression, even if the agent does not ask."),
     Rule("I-SPRINKLER-PREP", "plant", "Held sprinkler command: de-energise the rack first."),
     Rule("I-SPRINKLER-RELEASE", "plant", "Held sprinkler command: execute once the rack is de-energised."),
     Rule("I-STALE", "fail-safe", "Without fresh observations: evacuation posture everywhere."),
@@ -144,9 +145,11 @@ def rack_intents(v: RackView) -> dict[str, tuple[int, str]]:
         out["gas_pump"] = (0, "I-GAS-ABORT")
     elif v.gas_held and v.fire_seen and v.verified_empty and v.neighbours_clear:
         out["gas_pump"] = (1, "I-GAS-RELEASE")
+    elif v.fire == FireLevel.CONFIRMED and v.fire_seen and v.verified_empty and v.neighbours_clear:
+        out["gas_pump"] = (1, "I-SUPPRESS")
     if v.hvac_on and (v.fire_possible or v.smoke_spread):
         out["hvac"] = (0, "I-HVAC-OFF")
-    if v.latched and v.vent_wanted and not v.gas_active and not v.gas_held:
+    if v.latched and v.vent_wanted and not v.gas_active and not v.gas_held and "gas_pump" not in out:
         out["exhaust_fan"] = (1, "I-VENT")
     if v.sprinkler_held and v.fire_seen:
         if v.energized:
